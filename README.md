@@ -1,4 +1,46 @@
-> **Ovia Inc fork** — We maintain this fork of [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev), which turns any LLM into a Jev-style decision model: typed decisions and real probabilities, with no training. We evaluate it for routing and gating inside agent workflows. Upstream credit: Nokia Applied Research. License: Apache-2.0 (see LICENSE). The upstream project is documented below.
+> Fork reference note: this repository is a fork of [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev). OVIA additions are this README header and the About metadata only; the code is unchanged from the fork point. Credit stays with the upstream authors. Licence: Apache-2.0 (see LICENSE).
+
+# AnyJev, on the OVIA shelf
+
+![Ovia Inc — AnyJev banner: turn any LLM into a Jev-style decision model, with typed decisions, real probabilities, and no training](assets/banner.png)
+
+## OVIA Inc Studio Lab
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end.
+
+AnyJev turns any open LLM into a Jev-style decision model. We ask a typed question (a choice, a yes or no check, a score) and get back a decision with a probability we can threshold, read from a single prefill of the model's next-token distribution. No generation, no parsing, no fine-tuning. Three levels stack on each other: L0 needs no labels and removes the position bias that makes raw logits flip when options are reordered; L1 adds temperature scaling from a few hundred labels; L2 fits a small closed-form head on the hidden state, solved in seconds and served from one prompt stopped early. The package is published on PyPI as anyjev.
+
+The fit with our work is direct. Agent workflows live or die on routing and gating decisions: which team handles a conversation, whether a tool call is destructive, how complete a task is. Those are the upstream project's own example questions. A probability that means what it says is what lets a workflow act on its own below a risk threshold and escalate above it, which is the checkpoint pattern our agent operations work is built on. For BI and data, the calibration tables the project publishes (error, flip rates, auto-decidable share) are exactly the kind of measured evidence a decision layer should ship with. For context engineering, the decision is read from the model's hidden state over the context we assemble, so the quality of the context and the quality of the decision stay connected.
+
+## Story
+
+AnyJev comes from Nokia Applied Research, with authors at Nokia in Sunnyvale and at Tencent Hunyuan, and it names a problem every agent operator meets. Raw logit readouts change their answer when the option order is reversed, and their confidence cannot be trusted, so a stated 0.9 is not safe to act on and every decision falls back to a human. On the project's own benchmark table (Qwen3-8B on BANKING77), the raw readout flips on 0.230 of reversed items and only 7.7% of traffic is auto-decidable at 5% risk; with AnyJev levels applied, flips fall to 0.073 and the auto-decidable share rises to 52.0% with a few hundred labels.
+
+We forked the project in October 2026 and hold it as the decision-layer reference on the shelf. We evaluate the three levels for routing and gating inside agent workflows: L0 where no labels exist, L1 and L2 where a workflow produces labels as it runs, and the self-maintaining head behaviour, where recentring on unlabelled traffic follows a question across rewordings. Every number quoted here is the upstream team's own reported result, and the levels contract in the upstream docs is the reference for what each decision level may be trusted to do.
+
+Upstream ships its own Chinese edition of the README: [README.zh-CN.md](README.zh-CN.md). The upstream documentation follows below, unchanged.
+
+## Français
+
+Note de référence du fork : ce dépôt est un fork de [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev). Les ajouts OVIA se limitent à cet en-tête de README et aux métadonnées About ; le code est inchangé depuis le point de fork. Le crédit revient aux auteurs en amont. Licence : Apache-2.0 (voir LICENSE).
+
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines : des technologies qui répondent, apprennent, créent, immergent, protègent et durent, le tout géré de bout en bout.
+
+AnyJev transforme n'importe quel LLM ouvert en modèle de décision de style Jev. Nous posons une question typée (un choix, une vérification oui ou non, un score) et nous obtenons une décision avec une probabilité que nous pouvons seuiller, lue depuis un seul préremplissage de la distribution du jeton suivant. Aucune génération, aucune analyse syntaxique, aucun réglage fin. L0 ne demande aucune étiquette et supprime le biais de position qui fait basculer les logits bruts quand l'ordre des options s'inverse ; L1 ajoute un étalonnage de température à partir de quelques centaines d'étiquettes ; L2 ajuste une petite tête en forme fermée sur l'état caché, résolue en quelques secondes.
+
+Récit : AnyJev vient de Nokia Applied Research. Le problème nommé est celui que rencontre tout opérateur d'agents : les lectures brutes changent de réponse quand l'ordre des options s'inverse, et leur confiance ne peut pas être crue, donc rien ne peut être automatisé en sécurité. Sur le tableau du projet (Qwen3-8B, BANKING77), la part de trafic auto-décidable à risque de 5 % passe de 7,7 % à 52,0 % avec quelques centaines d'étiquettes. Nous avons forké le projet en octobre 2026 et nous le gardons comme référence de la couche décision pour le routage et le contrôle dans les flux d'agents.
+
+## Español
+
+Nota de referencia del fork: este repositorio es un fork de [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev). Las adiciones de OVIA se limitan a este encabezado de README y a los metadatos About; el código no cambia desde el punto de fork. El crédito corresponde a los autores originales. Licencia: Apache-2.0 (ver LICENSE).
+
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo gestionado de principio a fin.
+
+AnyJev convierte cualquier LLM abierto en un modelo de decisión de estilo Jev. Planteamos una pregunta tipada (una elección, una verificación de sí o no, una puntuación) y obtenemos una decisión con una probabilidad que se puede umbralizar, leída de un solo prellenado de la distribución del siguiente token. Sin generación, sin análisis sintáctico, sin ajuste fino. L0 no necesita etiquetas y elimina el sesgo de posición que hace que los logits brutos cambien cuando se invierte el orden de las opciones; L1 añade escalado de temperatura con unos cientos de etiquetas; L2 ajusta una pequeña cabeza de forma cerrada sobre el estado oculto, resuelta en segundos.
+
+Historia: AnyJev viene de Nokia Applied Research. El problema que nombra es el que encuentra todo operador de agentes: las lecturas brutas cambian de respuesta cuando se invierte el orden de las opciones, y su confianza no es creíble, así que nada se puede automatizar con seguridad. En la tabla del proyecto (Qwen3-8B, BANKING77), la parte del tráfico autodecidible con riesgo del 5% sube de 7,7% a 52,0% con unos cientos de etiquetas. Forkeamos el proyecto en octubre de 2026 y lo guardamos como referencia de la capa de decisión para enrutamiento y control en flujos de agentes.
+
+---
 
 <div align="center">
 
