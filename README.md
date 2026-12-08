@@ -34,7 +34,7 @@ Récit : AnyJev vient de Nokia Applied Research. Le problème nommé est celui q
 
 Nota de referencia del fork: este repositorio es un fork de [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev). Las adiciones de OVIA se limitan a este encabezado de README y a los metadatos About; el código no cambia desde el punto de fork. El crédito corresponde a los autores originales. Licencia: Apache-2.0 (ver LICENSE).
 
-OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo gestionado de principio a fin.
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, aseguran y perduran, todo gestionado de principio a fin.
 
 AnyJev convierte cualquier LLM abierto en un modelo de decisión de estilo Jev. Planteamos una pregunta tipada (una elección, una verificación de sí o no, una puntuación) y obtenemos una decisión con una probabilidad que se puede umbralizar, leída de un solo prellenado de la distribución del siguiente token. Sin generación, sin análisis sintáctico, sin ajuste fino. L0 no necesita etiquetas y elimina el sesgo de posición que hace que los logits brutos cambien cuando se invierte el orden de las opciones; L1 añade escalado de temperatura con unos cientos de etiquetas; L2 ajusta una pequeña cabeza de forma cerrada sobre el estado oculto, resuelta en segundos.
 
