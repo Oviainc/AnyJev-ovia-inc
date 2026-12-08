@@ -6,7 +6,7 @@
 
 ## OVIA Inc Studio Lab
 
-OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end.
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.
 
 AnyJev turns any open LLM into a Jev-style decision model. We ask a typed question (a choice, a yes or no check, a score) and get back a decision with a probability we can threshold, read from a single prefill of the model's next-token distribution. No generation, no parsing, no fine-tuning. Three levels stack on each other: L0 needs no labels and removes the position bias that makes raw logits flip when options are reordered; L1 adds temperature scaling from a few hundred labels; L2 fits a small closed-form head on the hidden state, solved in seconds and served from one prompt stopped early. The package is published on PyPI as anyjev.
 
@@ -24,7 +24,7 @@ Upstream ships its own Chinese edition of the README: [README.zh-CN.md](README.z
 
 Note de référence du fork : ce dépôt est un fork de [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev). Les ajouts OVIA se limitent à cet en-tête de README et aux métadonnées About ; le code est inchangé depuis le point de fork. Le crédit revient aux auteurs en amont. Licence : Apache-2.0 (voir LICENSE).
 
-OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines : des technologies qui répondent, apprennent, créent, immergent, protègent et durent, le tout géré de bout en bout.
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines : des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout.
 
 AnyJev transforme n'importe quel LLM ouvert en modèle de décision de style Jev. Nous posons une question typée (un choix, une vérification oui ou non, un score) et nous obtenons une décision avec une probabilité que nous pouvons seuiller, lue depuis un seul préremplissage de la distribution du jeton suivant. Aucune génération, aucune analyse syntaxique, aucun réglage fin. L0 ne demande aucune étiquette et supprime le biais de position qui fait basculer les logits bruts quand l'ordre des options s'inverse ; L1 ajoute un étalonnage de température à partir de quelques centaines d'étiquettes ; L2 ajuste une petite tête en forme fermée sur l'état caché, résolue en quelques secondes.
 
@@ -148,11 +148,11 @@ r["route"].level                            # "L2"
 | `L1` | 100–500 labels per question | temperature scaling on top of L0 | change the ranking |
 | **`L2`** | **100–300 labels per question, a local model** | **a closed-form head (shrunk LDA / ridge) on the hidden state at ~⅔ depth, one prompt per state** | **transfer to another question or model** |
 
-Every `Decision` carries its `level`, so downstream code can refuse to act on the wrong one. L0 costs K prefills for a K-option `choice` (about 0.25 s per decision at batch 32 on one H100, K = 20); **L2 costs less than one plain forward** — one prompt, stopped early: 0.68× on Qwen3-8B.
+Every `Decision` carries its `level`, so downstream code can refuse to act on the wrong one. L0 costs K prefills for a K-option `choice` (about 0.25 s per decision at batch 32 on one H100, K = 20); **L2 costs less than one plain forward**, one prompt, stopped early: 0.68× on Qwen3-8B.
 
 ## <a id="-a-head-that-maintains-itself"></a>🔁 A head that maintains itself
 
-L2 is not a training run. Labels buy a head in **one closed-form solve** (seconds on a CPU, no gradients, the model's weights untouched). After that only the head's feature mean and scale move, re-estimated from **unlabelled** traffic — so the head follows its question across rewordings and option orders by itself, and new labels are needed only for a new question.
+L2 is not a training run. Labels buy a head in **one closed-form solve** (seconds on a CPU, no gradients, the model's weights untouched). After that only the head's feature mean and scale move, re-estimated from **unlabelled** traffic, so the head follows its question across rewordings and option orders by itself, and new labels are needed only for a new question.
 
 <p align="center">
   <img src="assets/head_loop.png" width="100%" alt="A head that maintains itself: fit one closed-form head from labelled states, ship it as a small artifact, serve with the forward stopped at a fixed block, and when the question is reworded recentre the head's feature mean and scale on unlabelled requests; a reordered option list is remapped by option text and only a new option set goes back to labels.">
